@@ -9,6 +9,17 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  /* ---------- duplicate partner logos for seamless loop ---------- */
+  var logoTrack = document.querySelector(".logo-marquee-track");
+  if (logoTrack) {
+    var chips = Array.prototype.slice.call(logoTrack.children);
+    chips.forEach(function (chip) {
+      var c = chip.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      logoTrack.appendChild(c);
+    });
+  }
+
   /* ---------- scroll progress ---------- */
   var prog = document.querySelector(".scroll-progress");
   if (prog) {
