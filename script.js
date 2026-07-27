@@ -215,6 +215,142 @@
     });
   }
 
+  /* ---------- defense visualization (threat graph + live feed) ---------- */
+  var dcanvas = document.querySelector(".defense-canvas");
+  var feedList = document.getElementById("feedList");
+  var feedCount = document.getElementById("feedCount");
+  if (dcanvas) {
+    var dctx = dcanvas.getContext("2d");
+    var dw, dh, ddpr, nodes = [], center = { x: 0, y: 0 }, threats = [], pulses = [], tick = 0;
+    var events = [
+      { k: "block", t: "Brute-force login blocked", m: "src 194.31.x.x · endpoint DE-4471" },
+      { k: "block", t: "Ransomware behavior isolated", m: "process encrypt.exe · WKS-1183" },
+      { k: "warn", t: "Impossible-travel sign-in", m: "user j.reyes · flagged for review" },
+      { k: "block", t: "Malicious attachment quarantined", m: "invoice.zip · mailbox finance@" },
+      { k: "block", t: "Suspicious PowerShell contained", m: "SRV-02 · encoded command" },
+      { k: "info", t: "New admin grant detected", m: "Azure AD · change verified" },
+      { k: "block", t: "C2 callback denied", m: "outbound 45.9.x.x · firewall rule" },
+      { k: "warn", t: "MFA fatigue attempt", m: "user m.tan · 14 prompts in 2m" },
+      { k: "block", t: "Credential stuffing stopped", m: "1,204 attempts · rate-limited" },
+      { k: "info", t: "Endpoint agent updated", m: "212/212 hosts · policy v4.7" }
+    ];
+    var ei = 0;
+
+    function dsize() {
+      ddpr = Math.min(window.devicePixelRatio || 1, 2);
+      dw = dcanvas.clientWidth; dh = dcanvas.clientHeight;
+      dcanvas.width = dw * ddpr; dcanvas.height = dh * ddpr;
+      dctx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
+      center = { x: dw / 2, y: dh / 2 };
+      nodes = [];
+      var count = Math.max(7, Math.min(12, Math.floor(dw / 70)));
+      for (var i = 0; i < count; i++) {
+        var ang = (i / count) * Math.PI * 2 + 0.3;
+        var rad = Math.min(dw, dh) * (0.30 + Math.random() * 0.12);
+        nodes.push({ x: center.x + Math.cos(ang) * rad, y: center.y + Math.sin(ang) * rad * 0.82, ang: ang, phase: Math.random() * Math.PI * 2 });
+      }
+    }
+
+    function pushFeed(ev) {
+      if (!feedList) return;
+      var li = document.createElement("li");
+      li.className = "feed-item fi-" + ev.k;
+      var ico = ev.k === "block" ? "✓" : (ev.k === "warn" ? "!" : "i");
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"), ss = String(now.getSeconds()).padStart(2, "0");
+      li.innerHTML = '<span class="fi-ico">' + ico + '</span><span class="fi-body"><span class="fi-title">' + ev.t + '</span><span class="fi-meta">' + hh + ':' + mm + ':' + ss + ' · ' + ev.m + '</span></span>';
+      feedList.insertBefore(li, feedList.firstChild);
+      while (feedList.children.length > 6) feedList.removeChild(feedList.lastChild);
+      if (feedCount) feedCount.textContent = Math.min(999, (parseInt(feedCount.textContent, 10) || 0) + 1);
+    }
+
+    function spawnThreat() {
+      if (!nodes.length) return;
+      var n = nodes[Math.floor(Math.random() * nodes.length)];
+      threats.push({ node: n, p: 0, ev: events[ei % events.length] });
+      ei++;
+    }
+
+    function ddraw() {
+      tick++;
+      dctx.clearRect(0, 0, dw, dh);
+      // links
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var pulse = 0.5 + 0.5 * Math.sin(tick * 0.03 + n.phase);
+        dctx.beginPath(); dctx.moveTo(center.x, center.y); dctx.lineTo(n.x, n.y);
+        dctx.strokeStyle = "rgba(30,144,255," + (0.10 + pulse * 0.10) + ")"; dctx.lineWidth = 1; dctx.stroke();
+      }
+      // perimeter nodes
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        var pl = 0.5 + 0.5 * Math.sin(tick * 0.05 + n.phase);
+        dctx.beginPath(); dctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2);
+        dctx.fillStyle = "rgba(58,168,255," + (0.5 + pl * 0.5) + ")"; dctx.fill();
+        dctx.beginPath(); dctx.arc(n.x, n.y, 9, 0, Math.PI * 2);
+        dctx.strokeStyle = "rgba(58,168,255,.18)"; dctx.lineWidth = 1; dctx.stroke();
+      }
+      // threats travelling inward
+      for (i = threats.length - 1; i >= 0; i--) {
+        var th = threats[i];
+        th.p += 0.012;
+        var x = n_lerp(th.node.x, center.x, th.p), y = n_lerp(th.node.y, center.y, th.p);
+        var col = th.p < 0.82 ? "255,95,87" : "55,230,208";
+        dctx.beginPath(); dctx.arc(x, y, 5, 0, Math.PI * 2);
+        dctx.fillStyle = "rgba(" + col + ",1)"; dctx.shadowColor = "rgba(" + col + ",.9)"; dctx.shadowBlur = 14; dctx.fill(); dctx.shadowBlur = 0;
+        if (th.p >= 1) { pulses.push({ r: 8, a: 1 }); pushFeed(th.ev); threats.splice(i, 1); }
+      }
+      // center node
+      var cp = 0.5 + 0.5 * Math.sin(tick * 0.04);
+      dctx.beginPath(); dctx.arc(center.x, center.y, 26, 0, Math.PI * 2);
+      dctx.fillStyle = "rgba(30,144,255,.06)"; dctx.fill();
+      dctx.beginPath(); dctx.arc(center.x, center.y, 15 + cp * 2, 0, Math.PI * 2);
+      dctx.fillStyle = "rgba(30,144,255,.9)"; dctx.shadowColor = "rgba(30,144,255,.9)"; dctx.shadowBlur = 20; dctx.fill(); dctx.shadowBlur = 0;
+      dctx.fillStyle = "#04121a"; dctx.font = "700 13px 'Space Grotesk',sans-serif"; dctx.textAlign = "center"; dctx.textBaseline = "middle";
+      dctx.fillText("SOC", center.x, center.y + 1);
+      // block pulses
+      for (i = pulses.length - 1; i >= 0; i--) {
+        var pu = pulses[i]; pu.r += 2.4; pu.a -= 0.03;
+        dctx.beginPath(); dctx.arc(center.x, center.y, pu.r, 0, Math.PI * 2);
+        dctx.strokeStyle = "rgba(55,230,208," + Math.max(0, pu.a) + ")"; dctx.lineWidth = 2; dctx.stroke();
+        if (pu.a <= 0) pulses.splice(i, 1);
+      }
+      requestAnimationFrame(ddraw);
+    }
+    function n_lerp(a, b, t) { return a + (b - a) * t; }
+
+    var dio = ("IntersectionObserver" in window) ? new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { startDefense(); dio.disconnect(); }
+    }, { threshold: 0.25 }) : null;
+    var defStarted = false;
+    function startDefense() {
+      if (defStarted) return; defStarted = true;
+      dsize();
+      if (reduce) {
+        // static: draw one frame + seed feed
+        ddrawStatic();
+        events.slice(0, 5).forEach(pushFeed);
+        return;
+      }
+      ddraw();
+      spawnThreat();
+      setInterval(spawnThreat, 2600);
+      setTimeout(spawnThreat, 1200);
+    }
+    function ddrawStatic() {
+      dctx.clearRect(0, 0, dw, dh);
+      nodes.forEach(function (n) {
+        dctx.beginPath(); dctx.moveTo(center.x, center.y); dctx.lineTo(n.x, n.y);
+        dctx.strokeStyle = "rgba(30,144,255,.16)"; dctx.stroke();
+        dctx.beginPath(); dctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2); dctx.fillStyle = "#3aa8ff"; dctx.fill();
+      });
+      dctx.beginPath(); dctx.arc(center.x, center.y, 16, 0, Math.PI * 2); dctx.fillStyle = "#1e90ff"; dctx.fill();
+      dctx.fillStyle = "#04121a"; dctx.font = "700 13px sans-serif"; dctx.textAlign = "center"; dctx.textBaseline = "middle"; dctx.fillText("SOC", center.x, center.y);
+    }
+    window.addEventListener("resize", function () { if (defStarted) dsize(); });
+    if (dio) dio.observe(dcanvas); else startDefense();
+  }
+
   /* ---------- hero particle network ---------- */
   var canvas = document.querySelector(".hero-canvas");
   if (canvas && !reduce) {

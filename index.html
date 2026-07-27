@@ -140,11 +140,34 @@
     </div>
   </section>
 
+  <!-- ===== DEFENSE VISUALIZATION ===== -->
+  <section class="section defense" id="defense">
+    <div class="section-head reveal">
+      <div class="kicker">02 — Detection &amp; response</div>
+      <h2>See threats the moment they move.</h2>
+      <p>We watch every endpoint, identity, and cloud workload at once — correlating signals in real time and neutralizing what matters before it spreads across your network.</p>
+    </div>
+    <div class="defense-stage reveal">
+      <div class="defense-viz">
+        <canvas class="defense-canvas" aria-hidden="true"></canvas>
+        <div class="viz-legend" aria-hidden="true">
+          <span><i class="dot-ok"></i> Protected</span>
+          <span><i class="dot-threat"></i> Threat detected</span>
+          <span><i class="dot-block"></i> Neutralized</span>
+        </div>
+      </div>
+      <aside class="defense-feed" aria-label="Live security event feed">
+        <div class="feed-head"><span class="pulse-dot"></span> Live event feed <b id="feedCount">0</b></div>
+        <ul class="feed-list" id="feedList"></ul>
+      </aside>
+    </div>
+  </section>
+
   <!-- ===== APPROACH / TERMINAL ===== -->
   <section class="section approach" id="approach">
     <div class="approach-grid">
       <div class="approach-copy reveal">
-        <div class="kicker">02 — How we work</div>
+        <div class="kicker">03 — How we work</div>
         <h2>We start with your risk.<br>Not a product line.</h2>
         <p>Most resellers lead with whatever they're incentivized to sell. We lead with an assessment — then recommend only what measurably lowers your exposure. If you don't need it, we'll be the ones to tell you.</p>
         <ul class="approach-steps">
@@ -164,41 +187,39 @@
   <!-- ===== PARTNERS ===== -->
   <section class="partners" id="partners">
     <div class="section-head reveal partners-head">
-      <div class="kicker">03 — Ecosystem</div>
+      <div class="kicker">04 — Ecosystem</div>
       <h2>Vendor-neutral, by design.</h2>
       <p>We partner across the security stack — endpoint, network, cloud, and identity — so our advice follows your needs, not a single vendor's roadmap.</p>
     </div>
 
     <div class="logo-marquee reveal" aria-label="Technology partners">
       <div class="logo-marquee-track">
-        <div class="logo-chip"><img src="assets/partners/crowdstrike.png" alt="CrowdStrike" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/cisco.png" alt="Cisco" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/fortinet.svg" alt="Fortinet" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/arcticwolf.png" alt="Arctic Wolf" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/qualys.png" alt="Qualys" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/cloudflare.png" alt="Cloudflare" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/juniper.webp" alt="Juniper Networks" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/hpe.png" alt="HPE" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/armis.png" alt="Armis" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/ninjaone.png" alt="NinjaOne" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/threatdown.png" alt="ThreatDown" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/a10.png" alt="A10 Networks" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/cyera.png" alt="Cyera" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/7ai.jpg" alt="7AI" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/evolve.png" alt="Evolve Security" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/legato.jpg" alt="Legato Security" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/netrio.png" alt="Netrio" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/jazz.png" alt="Jazz" loading="lazy" /></div>
-        <div class="logo-chip"><img src="assets/partners/furl.png" alt="Furl" loading="lazy" /></div>
+        <img class="plogo" src="assets/partners/white/fortinet.svg" alt="Fortinet" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/cisco.png" alt="Cisco" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/arcticwolf.png" alt="Arctic Wolf" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/qualys.png" alt="Qualys" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/cloudflare.png" alt="Cloudflare" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/juniper.png" alt="Juniper Networks" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/armis.png" alt="Armis" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/ninjaone.png" alt="NinjaOne" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/threatdown.png" alt="ThreatDown" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/a10.png" alt="A10 Networks" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/cyera.png" alt="Cyera" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/7ai.png" alt="7AI" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/evolve.png" alt="Evolve Security" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/legato.png" alt="Legato Security" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/netrio.png" alt="Netrio" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/jazz.png" alt="Jazz" loading="lazy" />
+        <img class="plogo" src="assets/partners/white/furl.png" alt="Furl" loading="lazy" />
       </div>
     </div>
-    <p class="logo-note reveal">A selection of the vendors we work with to protect our clients.</p>
+    <p class="logo-note reveal">A selection of the technology partners we deploy and manage for our clients.</p>
   </section>
 
   <!-- ===== WHY ENCORE ===== -->
   <section class="section results" id="results">
     <div class="section-head reveal">
-      <div class="kicker">04 — Why EncoreCyber</div>
+      <div class="kicker">05 — Why EncoreCyber</div>
       <h2>Big-firm capability.<br>Boutique attention.</h2>
       <p>We're deliberately small, so you get senior people and straight answers — not a junior rep and a renewal quota.</p>
     </div>
@@ -235,7 +256,7 @@
     <div class="contact-shell reveal">
       <div class="contact-grid">
         <div class="contact-copy">
-          <div class="kicker">05 — Let's talk</div>
+          <div class="kicker">06 — Let's talk</div>
           <h2>Book a free<br>security assessment.</h2>
           <p>Tell us where you're worried. We'll come back with a clear, no-obligation read on your exposure and the three things worth doing first.</p>
           <ul class="contact-meta">
