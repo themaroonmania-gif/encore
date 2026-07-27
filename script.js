@@ -9,6 +9,36 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  /* ---------- scroll progress ---------- */
+  var prog = document.querySelector(".scroll-progress");
+  if (prog) {
+    var updateProg = function () {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    updateProg();
+    window.addEventListener("scroll", updateProg, { passive: true });
+    window.addEventListener("resize", updateProg);
+  }
+
+  /* ---------- headline word rotator ---------- */
+  var rotWord = document.querySelector(".rotator-word");
+  if (rotWord && !reduce) {
+    var words = ["your risk.", "your team.", "your reality.", "your budget."];
+    var wi = 0;
+    setInterval(function () {
+      rotWord.classList.add("swap-out");
+      setTimeout(function () {
+        wi = (wi + 1) % words.length;
+        rotWord.textContent = words[wi];
+        rotWord.classList.remove("swap-out");
+        rotWord.classList.add("swap-in");
+        setTimeout(function () { rotWord.classList.remove("swap-in"); }, 500);
+      }, 400);
+    }, 2600);
+  }
+
   /* ---------- nav scroll state ---------- */
   var nav = document.getElementById("nav");
   var onScroll = function () {
@@ -112,16 +142,16 @@
   var typed = document.getElementById("typed");
   if (typed) {
     var lines = [
-      { t: "$ encore assess --target acme-corp", c: "" },
+      { t: "$ encore assess --target acme-corp", c: "b" },
       { t: "→ scanning cloud posture ......... ", c: "m" },
-      { t: "  AWS · Azure · M365 configured", c: "g" },
+      { t: "  AWS · Azure · M365 configured  ✓", c: "g" },
       { t: "→ identity & access review ....... ", c: "m" },
       { t: "  ! 3 accounts without MFA", c: "y" },
       { t: "→ endpoint coverage .............. ", c: "m" },
-      { t: "  212 / 212 protected", c: "g" },
+      { t: "  212 / 212 protected  ✓", c: "g" },
       { t: "→ prioritizing by business risk .. ", c: "m" },
-      { t: "  report ready → 3 actions first", c: "g" },
-      { t: "$ _", c: "" }
+      { t: "  report ready → top 3 fixes queued", c: "g" },
+      { t: "$ _", c: "b" }
     ];
     var terminalStarted = false;
     function runTerminal() {
